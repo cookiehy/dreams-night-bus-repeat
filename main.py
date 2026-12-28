@@ -1,16 +1,20 @@
-"""The song on repeat in my headphones the longest."""
+"""One stop too far, three winters running: Dreams on repeat."""
 
 import os
-from pathlib import Path
+import pathlib
 
-LINE = "'Dreams' by Fleetwood Mac — three winters of night buses home, and I still ride one stop past mine so the bassline under 'thunder only happens when it's raining' can finish."
+LINE = (
+    "'Dreams' by Fleetwood Mac — three winters of night buses home, and I still "
+    "ride one stop past mine so the bassline under 'thunder only happens when "
+    "it's raining' can finish."
+)
 
 
-def main() -> None:
-    out = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    out.mkdir(parents=True, exist_ok=True)
-    (out / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
+def deliver() -> None:
+    folder = pathlib.Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "entry.txt").write_text(LINE + chr(10), encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main()
+    deliver()
